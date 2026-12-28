@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0B0B">
+<title>BolzplatzHelden – Daten für die neue App</title>
+<style>
+@font-face{font-family:'Bebas Neue';src:url(fonts/bebas-neue.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#0B0B0B;--sf:#161616;--sf2:#1F1F1F;--line:rgba(255,255,255,.14);--fline:rgba(255,255,255,.42);--txt:#fff;--txt2:#C9C9C9;--mut:#A0A0A0;--ac:#00C3FF;--bad:#FF8484;--ok:#3ED07E;
+  --head:'Bebas Neue','Arial Narrow',Impact,sans-serif;--body:'Manrope','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 520px at 85% -8%,rgba(0,195,255,.14),transparent 62%) no-repeat var(--bg);color:var(--txt);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:26px 16px calc(48px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:12px;font:400 25px/1 var(--head);letter-spacing:.6px}.brand svg{width:31px;height:40px;color:#fff}.brand b{color:var(--ac);font-weight:400}
+h1{font:400 clamp(42px,12vw,64px)/.95 var(--head);letter-spacing:.3px;margin:34px 0 14px;text-wrap:balance}
+h2{font:400 27px/1 var(--head);letter-spacing:.4px;margin:0}
+.lead{color:var(--txt2);margin:0 0 28px;max-width:52ch}
+section{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:14px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.gp{display:grid;grid-template-columns:116px 1fr;gap:0 12px}
+.f{display:block;margin-bottom:15px;min-width:0}.f>span{display:block;font-size:13.5px;font-weight:600;color:var(--txt2);margin-bottom:6px}.f small{font-weight:400;color:var(--mut)}
+input:not([type=checkbox]),textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--fline);background:var(--sf2);color:var(--txt);font:500 16px/1.4 var(--body);-webkit-appearance:none;appearance:none}
+textarea{min-height:84px;resize:vertical;display:block}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+[aria-invalid=true]{border-color:var(--bad)!important}.err{color:var(--bad);font-size:13px;font-weight:600;margin-top:6px;display:block}
+.kid+.kid{border-top:1px solid var(--line);margin-top:8px;padding-top:20px}.kid h3{font:400 20px/1 var(--head);letter-spacing:.4px;color:var(--ac);margin:0}
+fieldset{border:0;padding:0;margin:0 0 6px;min-width:0}legend{font-size:13.5px;font-weight:600;color:var(--txt2);padding:0;margin-bottom:8px}legend small{font-weight:400;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--fline);font-size:14.5px;font-weight:600;color:var(--txt2)}
+.chips input:checked+span{background:var(--ac);border-color:var(--ac);color:#001018}.chips input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+button{font:700 15px/1.2 var(--body);cursor:pointer;border-radius:99px;min-height:46px;padding:0 20px;border:1px solid var(--fline);background:none;color:var(--txt)}
+.link{border:0;padding:0 4px;min-height:44px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:14px}
+.add{width:100%;margin-top:14px;border-style:dashed}
+.go{width:100%;min-height:58px;background:var(--ac);border-color:var(--ac);color:#001018;font-size:17px;font-weight:800;margin-top:8px}.go:disabled{opacity:.6;cursor:progress}
+.ck{display:flex;gap:13px;align-items:flex-start;padding:10px 0;cursor:pointer;font-size:14.5px;color:var(--txt2)}.ck input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--ac)}
+a{color:var(--ac)}.note{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+.box{border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:14.5px;border:1px solid}.box.bad{border-color:var(--bad);background:rgba(255,77,77,.1)}.box.pre{border-color:#FFB020;background:rgba(255,176,32,.1);margin-bottom:20px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{padding-top:44px}.done:focus{outline:none}.tick{width:76px;height:76px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#04180c}.tick svg{width:38px;height:38px}
+.done h1{margin-top:26px}.sum{list-style:none;padding:0;margin:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}.sum li:last-child{border:0}.sum span{color:var(--mut);flex:none}.sum b{text-align:right;min-width:0}
+footer{margin-top:28px;font-size:13.5px;color:var(--mut);display:flex;gap:20px}footer a{color:var(--mut);padding:10px 0}
+@media (max-width:460px){.g2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.tick{animation:pop .45s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}}
+
+.top{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.96);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}.ti{max-width:608px;margin:0 auto 9px;display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600;color:var(--txt2);font-variant-numeric:tabular-nums}.ti span:first-child{color:#fff}
+.bar{max-width:608px;margin:0 auto;height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--ac)}
+.brand+.box{margin-top:20px}h1.st{font-size:clamp(34px,9vw,46px);line-height:1;margin:30px 0 22px;scroll-margin-top:80px}h1:focus{outline:none}
+.time{display:flex;align-items:center;gap:15px;padding:17px 18px;border-radius:18px;background:var(--sf);border:1px solid var(--line);margin-bottom:22px}.time svg{width:34px;height:34px;fill:none;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;flex:none}.time b{display:block;font-size:18px}.time span{color:var(--mut);font-size:14px}
+fieldset{margin-bottom:24px}legend{font-size:15px;color:#fff;margin-bottom:11px}.day .chips{flex-wrap:nowrap;gap:6px}.day .chips span{padding:0 13px}.day{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;padding:7px 0}.day b{font-size:14.5px;font-weight:600;color:var(--txt2)}fieldset .note{margin:10px 0 0}
+select{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--fline);background:var(--sf2);color:var(--txt);font:500 16px/1.4 var(--body)}select:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:14px 14px 0;margin-bottom:10px}.card>b{display:block;margin-bottom:10px}
+.nav{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:26px}.nav button{min-height:58px}.nav .go{margin:0}
+.kh{font:400 22px/1 var(--head);letter-spacing:.4px;color:var(--ac);margin:24px 0 4px}.sum li{align-items:baseline;justify-content:flex-start}.sum span{width:74px}.sum b{flex:1;text-align:left;font-weight:600}.sum .link{min-height:32px;margin:-6px 0}
+.cons{border-top:1px solid var(--line);margin-top:22px;padding-top:12px}summary{cursor:pointer;font-weight:700;padding:13px 0}details{margin-bottom:18px}
+@media (max-width:460px){.g2.keep{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .35s ease}}
+</style>
+</head>
+<body>
+<div class="top" id="top" hidden><div class="ti"><span id="stepNo"></span><span id="rest"></span></div><div class="bar" id="barBox" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div></div>
+<div class="wrap">
+  <div class="brand"><svg viewBox="0 0 62 79" fill="none" aria-hidden="true"><path d="M40.5159 46.312C38.957 48.1703 37.5871 50.1773 35.8724 51.887C34.6347 53.1274 33.0381 53.9358 31.6209 54.9626C29.4513 56.478 27.0817 57.6956 24.5777 58.5816C24.3211 58.6625 24.0998 58.8263 23.9497 59.0464C23.7996 59.2665 23.7296 59.5301 23.751 59.7942C23.6093 61.6201 23.4676 63.4505 23.3637 65.281C23.0566 70.7073 22.6976 64.8164 22.1118 70.2149C22.0881 70.4879 22.0129 70.7542 21.8898 71C21.3371 63.4041 22.0363 67.1718 22.1118 59.5108C21.879 59.5593 21.6706 59.686 21.5224 59.8691C21.3741 60.0522 21.2953 60.2803 21.2994 60.5143C21.2143 61.3506 21.0585 62.1822 20.9592 63.0138C20.9169 63.3113 20.8175 63.5983 20.6664 63.8593C20.5625 64.0591 20.4113 64.2217 20.1609 64.166C19.9105 64.1102 19.9908 63.8779 19.9767 63.7014C19.8727 62.8047 19.731 61.9081 19.7122 61.0114C19.6933 60.1148 19.2397 59.8267 18.432 59.8871C16.4779 60.0017 14.5264 59.6226 12.7634 58.7861C11.691 58.3215 10.8172 57.5503 9.86297 56.9277C9.77765 56.8422 9.6758 56.7742 9.56346 56.7278C9.45112 56.6815 9.33055 56.6576 9.20871 56.6576C9.08687 56.6576 8.96624 56.6815 8.8539 56.7278C8.74157 56.7742 8.63977 56.8422 8.55446 56.9277C8.29114 57.1337 8.00605 57.3113 7.70414 57.4574C6.59877 58.0799 5.58316 57.4945 5.53592 56.2169C5.50762 55.4952 5.5695 54.7728 5.72016 54.0659C6.50904 50.405 5.94217 46.693 6.06971 43.0088C6.06971 42.3445 5.36113 42.1819 4.82262 42.0471C4.25703 41.9257 3.68435 41.8389 3.10786 41.787C1.65764 41.6058 0.996303 40.4443 1.44979 39.0645C2.05444 37.234 3.25901 35.8124 4.5061 34.3954C4.77424 34.1146 4.96795 33.7731 5.07011 33.4012C5.17227 33.0293 5.17973 32.6384 5.09185 32.263C4.2888 27.5614 3.45268 22.8459 2.72993 18.1257C2.31884 15.5221 1.61544 12.9715 0.632577 10.5205C0.165908 9.36835 -0.0467795 8.13195 0.00859464 6.89299C0.0639688 5.65403 0.386111 4.44073 0.953765 3.33334C1.59313 2.12219 2.53006 1.08736 3.67943 0.322843C3.95812 0.1483 4.2748 0.0409758 4.60366 0.00962355C4.93253 -0.0217287 5.26425 0.023779 5.57184 0.142429C5.87943 0.261078 6.15422 0.449516 6.37372 0.692392C6.59322 0.935269 6.75125 1.22571 6.83497 1.54005C7.52465 3.80257 7.89781 6.24628 9.70232 7.98383C11.6497 9.8537 13.7956 11.5125 16.1031 12.9316C19.1642 14.8318 22.5417 15.9514 25.9193 17.1129C28.1489 17.8562 30.4494 18.3301 32.7357 18.8597C33.416 19.0131 33.638 19.2918 33.6805 20.0073C33.9214 23.0456 31.9752 24.9272 29.8637 26.465C27.7521 28.0027 25.3665 28.997 23.0991 30.2467C22.6267 30.5162 22.1544 30.8321 21.4694 31.2409C23.2314 31.4918 24.7052 31.0829 26.1932 30.9203C28.3804 30.6834 30.5581 30.3257 32.7547 30.1538C35.4773 29.9671 38.2085 30.3682 40.7568 31.3292C41.9755 31.7938 42.5991 32.8762 43.0809 33.9773C43.5926 35.1581 43.9022 36.4139 43.9974 37.694C44.0919 38.9716 41.5882 44.9182 40.5159 46.312ZM23.2598 39.4547C22.8535 40.4536 22.6882 41.4896 22.2063 42.4281C22.1213 42.5953 22.1118 42.8927 21.8048 42.809C21.7433 42.7994 21.6844 42.778 21.6313 42.7459C21.5783 42.7138 21.5322 42.6717 21.4958 42.6221C21.4594 42.5724 21.4333 42.5162 21.419 42.4566C21.4047 42.397 21.4026 42.3352 21.4127 42.2748V40.8299C21.4127 39.4362 21.4127 39.4362 19.9956 39.6777C18.0433 40.0359 16.113 40.5012 14.2136 41.0715C14.072 41.0923 13.936 41.1408 13.8137 41.2141C13.6914 41.2875 13.5853 41.3842 13.5017 41.4985C13.418 41.6128 13.3585 41.7424 13.3266 41.8798C13.2947 42.0171 13.2911 42.1593 13.3161 42.298C13.3775 43.6917 13.3161 45.0855 13.3161 46.4467C13.3161 46.7394 13.2547 47.0507 13.5287 47.2876C14.5821 48.1889 15.6071 49.146 16.6936 50.0008C18.8996 51.7476 21.5639 51.4735 24.0014 51.1111C28.2135 50.4494 32.124 48.5515 35.2205 45.6662C35.8136 45.1981 36.2785 44.5917 36.573 43.9021C36.8675 43.2125 36.9823 42.4615 36.9069 41.7173C36.7794 40.1795 35.707 39.0041 34.1057 38.9855C31.3469 38.9576 28.5882 38.9855 25.8389 38.9576C25.2626 38.9576 25.1304 39.1388 25.1209 39.6824C25.0879 41.248 25.0217 42.809 24.9131 44.37C24.8629 45.9614 24.6364 47.5426 24.2376 49.0856C23.8171 45.9032 23.5385 42.6836 23.2598 39.4594V39.4547ZM11.7997 21.6891C11.2754 21.6379 11.0298 21.7216 11.0487 22.2001C11.1806 24.3248 11.4743 26.4369 11.9273 28.5184C12.0407 29.1131 12.4705 29.3826 13.1744 29.1363C13.7588 28.8761 14.3184 28.5652 14.8466 28.2072C16.2448 27.4081 17.6195 26.5687 18.9705 25.6891C19.7027 25.2245 19.6602 24.7925 18.8949 24.4858C17.1471 23.7766 15.3962 23.072 13.642 22.372C12.9949 22.1118 12.3382 21.8702 11.7997 21.6891Z" fill="currentColor"/>
+<path d="M61.7477 62.465L61.6989 61.7666C61.6806 61.4656 61.6806 61.1636 61.6989 60.8625C61.7721 60.2498 61.3979 59.6285 61.7436 59.0286C61.7071 58.4777 61.606 57.9337 61.4427 57.409V54.551L61.5891 52.6486C61.3979 52.4429 61.4427 52.1773 61.4345 51.933C61.3898 50.4162 61.341 48.9337 61.3044 47.4083C61.2475 45.2031 61.1946 42.9993 61.1458 40.7969V38.1231C61.1458 37.4033 61.1174 38.0846 61.1174 38.0846V32.0216C61.2597 29.485 60.5886 26.9913 60.735 24.4461V19.4158C60.716 19.3807 60.701 19.3433 60.6903 19.3044C60.6903 19.3044 60.7188 19.2744 60.735 19.2573C60.735 16.1251 60.735 12.9929 60.7798 9.86072C60.8012 9.697 60.7639 9.53074 60.6751 9.39446C60.5864 9.25817 60.4526 9.16165 60.2999 9.12374C60.0543 9.02095 59.7889 8.98132 59.5258 9.00815C59.2627 9.03497 59.0094 9.12748 58.787 9.27799C57.4775 10.1349 56.6804 11.4675 55.9117 12.7915C55.5905 13.3528 55.2082 13.927 55.2123 14.6425C55.2123 17.9761 55.2217 21.3054 55.2407 24.6304C55.2407 26.1343 55.1716 27.6297 55.2407 29.1337C55.2773 30.0335 54.891 30.3891 54.1427 30.5262C53.9947 30.5644 53.8492 30.6131 53.7075 30.6719C52.2597 30.8433 50.8607 31.3104 49.4454 31.6017C47.8634 31.9274 46.3546 32.5701 44.7563 32.8229C44.1707 32.9171 43.8128 32.9086 43.8657 32.0945C43.9307 31.1818 43.8657 30.2563 43.8657 29.3394V21.0997C43.8657 20.3199 43.9145 19.5358 43.8657 18.7559C43.829 17.9392 44.073 17.136 44.553 16.4936C45.272 15.4842 45.7049 14.2808 45.8015 13.0229C45.8951 12.1102 45.0166 11.0048 44.3252 11.2747C42.6985 11.896 41.3239 12.9201 40.5268 14.5397C39.2335 17.1663 38.2005 19.9128 38.1721 22.9593C37.8874 26.1558 38.0297 29.3865 38.0826 32.5872C37.97 33.6443 37.9795 34.7119 38.111 35.7665C38.111 36.0365 38.1314 36.3021 38.1395 36.5721C38.1511 37.6359 38.2135 38.6984 38.3266 39.7556C38.2425 40.2815 38.2802 40.821 38.4364 41.3282L38.8024 45.3173C38.8156 46.2268 38.9068 47.1331 39.0749 48.0253V48.3381C39.0637 49.0722 39.1223 49.8057 39.2498 50.5276C39.1743 50.925 39.2198 51.3374 39.3799 51.7059L39.4125 52.5372C39.6836 55.7308 39.9547 58.9243 40.2258 62.1179C40.3682 63.639 40.5634 65.1559 40.844 66.6641C40.7708 67.4568 41.0148 68.2024 41.149 68.9693C41.3605 70.1476 41.9624 71.2145 41.9949 72.44C42.1251 75.4393 42.2633 73.1341 42.2471 76.1249C42.2471 79.9255 42.4016 73.1598 42.7554 76.9433C42.8205 77.616 42.8001 78.3616 43.2353 79C43.6867 78.4301 43.5525 77.8174 43.5525 77.2475C43.5525 70.3661 43.5525 79.3299 43.5525 72.4486C43.5385 71.8873 43.7342 71.3426 44.0975 70.9317C44.7543 70.211 45.3029 69.3889 45.7242 68.4937C45.8991 68.1038 46.074 67.7182 46.2448 67.3325C46.3668 67.2597 46.3912 67.1654 46.2895 67.054C46.4797 66.8865 46.6342 66.6785 46.7428 66.4436C46.8514 66.2088 46.9118 65.9525 46.9199 65.6915C46.9319 64.1992 46.754 62.712 46.3912 61.2696C46.2854 60.1384 46.1919 59.0115 46.0659 57.8846C45.8747 56.2092 45.7893 54.5167 45.4558 52.8671C45.4456 53.0326 45.4456 53.1986 45.4558 53.3641C45.4437 53.1958 45.4437 53.0268 45.4558 52.8585C45.3122 52.2437 45.2615 51.6089 45.3054 50.9775C45.3741 50.2287 45.3092 49.4731 45.1142 48.7494L45.0532 48.4152C45.1433 47.4188 45.0648 46.4134 44.8214 45.4459C44.8214 45.343 44.8214 45.2359 44.8011 45.1288C44.8011 43.7919 44.5164 42.4722 44.5815 41.1268C44.6343 39.9313 45.2688 39.3143 46.4197 39.4557C46.6556 39.4857 46.8874 39.5586 47.1232 39.5671C47.5299 39.5671 47.6519 39.7342 47.6235 40.1884C47.5503 41.3282 47.5462 42.4722 47.5096 43.6162C47.4739 43.9234 47.5248 44.2349 47.656 44.5118C47.7617 44.7046 47.8146 44.9617 48.0627 44.9403C48.3839 44.9403 48.4084 44.606 48.4328 44.3832C48.5629 43.1749 48.9208 41.9795 48.6158 40.7455C48.6768 40.5227 48.506 40.317 48.5263 40.137C48.567 39.7642 48.2457 39.1686 48.9574 39.0872C48.9574 39.6442 49.0062 40.2013 49.0062 40.7583C49.0062 43.8862 49.0062 47.0155 49.0062 50.1463L48.9818 52.0102C48.8598 55.8108 48.4368 59.6156 49.0265 63.5319C49.4088 62.795 49.2868 62.1008 49.3641 61.4495C49.7045 58.3197 49.8891 55.1732 49.9172 52.023C50.0229 50.0606 50.3238 48.1153 50.2506 46.14C50.4418 44.7603 50.332 43.3592 50.4418 41.9795C50.5313 40.8526 50.3849 39.6957 50.7916 38.6116C50.9664 38.2088 51.365 38.3074 51.6619 38.1831C52.0605 38.1667 52.4537 38.0798 52.825 37.9261C53.3496 37.9261 53.8783 37.9646 54.403 37.9261C54.9276 37.8875 55.0618 38.1189 55.0455 38.6202C55.0134 39.5054 55.0817 40.3915 55.2488 41.2596L55.3627 44.3661C55.3497 44.5086 55.3497 44.6521 55.3627 44.7946C55.3627 45.223 55.3627 45.6987 55.3627 46.1529L55.3993 49.0151C55.4522 52.1216 55.4969 55.2237 55.5579 58.3302C55.5061 58.915 55.5403 59.5047 55.6596 60.0784L55.9931 66.8141C56.0228 68.4645 56.2441 70.1049 56.6519 71.6987C56.6852 71.9399 56.804 72.1588 56.9844 72.3115C57.1647 72.4641 57.3932 72.5391 57.6239 72.5214C57.9655 72.5214 58.2095 72.5728 58.2624 73.0484C58.4332 74.5438 58.6691 76.0478 58.8684 77.526C58.9009 77.7617 58.7829 78.1259 59.0554 78.1987C59.397 78.2802 59.4174 77.8902 59.5231 77.6417C59.9298 76.6562 59.8444 75.5679 60.0844 74.5396C60.1291 74.9038 60.1088 75.2637 60.1332 75.6236C60.1535 75.8721 59.9949 76.2534 60.3772 76.3177C60.7594 76.382 60.8571 76.0221 60.9669 75.7393C61.0202 75.5533 61.0569 75.3625 61.0767 75.1694C61.4833 72.9713 61.3166 70.7089 61.703 68.5066L61.7274 68.3395C61.8901 68.0871 61.974 67.7875 61.9673 67.4825C62.0497 65.8065 61.9762 64.1259 61.7477 62.465ZM38.2046 33.9455C38.2249 34.1297 38.2493 34.314 38.2615 34.4939C38.2697 34.314 38.2249 34.1297 38.2046 33.9455ZM40.356 54.0368V53.6941C40.356 53.8012 40.356 53.9254 40.356 54.0411V54.0368ZM40.356 54.204C40.4257 54.1597 40.4899 54.1065 40.5471 54.0454C40.4895 54.1102 40.4239 54.1664 40.3519 54.2125L40.356 54.204ZM40.7098 53.6212C40.7051 53.5311 40.6901 53.4419 40.6651 53.3556C40.6651 53.2956 40.6284 53.2356 40.6081 53.1756C40.6081 53.2356 40.6488 53.2956 40.6651 53.3556C40.6897 53.4447 40.702 53.537 40.7016 53.6298L40.7098 53.6212ZM45.4761 67.4182C45.4721 67.4996 45.4721 67.5811 45.4761 67.6624C45.47 67.584 45.47 67.5052 45.4761 67.4268V67.4182ZM49.3966 55.3394L49.2949 55.2837L49.4007 55.3394H49.3966ZM60.3772 57.3361C60.4197 57.3111 60.4593 57.2809 60.4951 57.2461C60.4529 57.2823 60.4065 57.3126 60.3569 57.3361H60.3772ZM60.7066 54.0754C60.7296 53.6849 60.7717 53.2959 60.8326 52.9099C60.796 53.2913 60.7107 53.6684 60.7066 54.0668V54.0754ZM61.0848 41.4567L60.9465 41.5681L61.0929 41.4481L61.0848 41.4567ZM61.4386 58.0903C61.4833 58.9472 61.402 59.7742 61.4833 60.614C61.402 59.757 61.4833 58.9215 61.4386 58.0817V58.0903Z" fill="var(--logo-h,#00C3FF)"/></svg><span>Bolzplatz<b>H</b>elden</span></div>
+  <div id="pre" class="box pre" hidden><b>Vorschau:</b> Dieses Formular speichert noch nichts. Bitte keine echten Daten eintragen.</div>
+  <noscript><div class="box bad">Bitte JavaScript im Browser einschalten, sonst funktioniert das Formular nicht.</div></noscript>
+  <main id="view"></main>
+  <footer><a href="https://bph-fussballschule.com/impressum/" target="_blank" rel="noopener">Impressum</a><a href="https://bph-fussballschule.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></footer>
+</div>
+<script>
+/* ===== Hier scharf schalten: beides steht in Supabase unter Project Settings > API =====
+   Nur den öffentlichen Schlüssel eintragen (sb_publishable_… oder anon), NIE den geheimen (secret / service_role).
+   Solange die Felder leer sind, läuft das Formular als Vorschau und speichert nichts. */
+const SUPABASE_URL = 'https://loikhgrvdnmvttjfalhy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_620ISH-HtSblWf03f-CWmA_9J6TV0zo';
+
+const LIVE = !!(SUPABASE_URL && SUPABASE_KEY), MAX_KIDS = 6, STORE = 'bph_anmeldung';
+/* Auswahllisten. Neue Einträge auch in online/sql/04_anmeldung.sql ergänzen, sonst werden sie dort verworfen. */
+const TRAININGS = ['Fördertraining','1zu1','2zu1','Torwarttraining','Minikicker','Noch keins'];
+const POSITION = ['Torwart','Abwehr','Mittelfeld','Angriff','Noch offen'];
+const ZEITEN = [['Mo','Montag',[16,17,18]],['Di','Dienstag',[16,17]],['Mi','Mittwoch',[16,17,18]],['Fr','Freitag',[16,17,18]],['So','Sonntag',[10,11]]];
+const KARTEN = ['Fördertraining','1zu1','2zu1','Minikicker','Kleingruppe'], GROESSEN = ['5er','10er','25er','50er'];
+const FUSS = ['Rechts','Links','Beide'], TRIKOT = ['116','128','140','152','164','176','S','M','L','XL'];
+const INTERESSE = ['Camps','Leistungsdiagnostik','Online-Training','Mentoring'], ERFAHREN = ['Freunde oder Familie','Instagram','Google','Verein','Soccerpark','Flyer','Anders'];
+
+const $ = id => document.getElementById(id), h = s => String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const newId = () => { const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6]&15|64; b[8] = b[8]&63|128; const x = [...b].map(n=>n.toString(16).padStart(2,'0')).join(''); return x.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5'); };
+const heute = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const kid = () => ({vorname:'', nachname:'', geburtsdatum:'', trainings:[], position:[], wunschzeiten:[], karten:[], verein:'', fuss:'', ziel:'', trikot:'', heimweg:'', abholer:''});
+// id bleibt bei erneutem Absenden gleich, damit nichts doppelt gespeichert wird
+const leer = () => ({id:newId(), vorname:'', nachname:'', email:'', telefon:'', strasse:'', plz:'', ort:'', eltern2_name:'', eltern2_telefon:'', kinder:[kid()], interessen:[], erfahren:'', hinweis:'', whatsapp:false, datenschutz:false, webseite:''});
+let D = leer(), pos = 0, zurueck = false, busy = false;
+// Zwischenstand nur in diesem Tab: überlebt ein Neuladen, ist weg, sobald der Tab geschlossen oder alles abgesendet ist
+try { const s = JSON.parse(sessionStorage.getItem(STORE)); if(s && s.D && s.D.kinder && s.D.kinder.length){ D = {...leer(), ...s.D}; pos = s.pos||0; } } catch(e){}
+const merke = () => { try { sessionStorage.setItem(STORE, JSON.stringify({D, pos})); } catch(e){} };
+const get = p => p.split('.').reduce((o,k)=>o[k], D), put = (p, x) => { const a = p.split('.'), l = a.pop(); a.reduce((o,k)=>o[k], D)[l] = x; };
+
+/* ---- Bausteine ---- */
+const fid = p => 'f_'+p.replace(/\./g,'_');
+const inp = (p, label, a='', opt) => `<label class="f"><span>${label}${opt?' <small>(freiwillig)</small>':''}</span><input id="${fid(p)}" data-p="${p}" value="${h(get(p))}" ${a}></label>`;
+const chips = (p, label, list, multi, opt=true) => `<fieldset><legend>${label}${opt?' <small>(freiwillig)</small>':''}</legend><div class="chips">${list.map(x => `<label><input type="${multi?'checkbox':'radio'}" name="${fid(p)}" data-${multi?'m':'r'}="${p}" value="${h(x)}" ${(multi?get(p).includes(x):get(p)===x)?'checked':''}><span>${h(x)}</span></label>`).join('')}</div></fieldset>`;
+const kn = i => D.kinder[i].vorname || (i+1)+'. Kind';
+
+/* ---- Seiten: t = Titel, s = geschätzte Sekunden, html, ok = Prüfung ---- */
+const need = (p, ok, text) => ({p, ok, text});
+function seiten(){
+  const voll = p => !!get(p).trim(), tel = x => /^[+\d][\d\s()\/.-]*$/.test(x) && x.replace(/\D/g,'').length>=7 && x.length<=30;
+  return [
+    {t:'Wie erreichen wir dich?', s:45, html:() => `<div class="g2">${inp('vorname','Dein Vorname','autocomplete="given-name" maxlength="60"')}${inp('nachname','Dein Nachname','autocomplete="family-name" maxlength="60"')}</div>
+        ${inp('email','E-Mail <small>– darüber läuft später der App-Zugang</small>','type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120"')}
+        ${inp('telefon','Handynummer','type="tel" autocomplete="tel" maxlength="30"')}`,
+      ok:() => [need('vorname',voll('vorname'),'Bitte Vornamen eintragen'), need('nachname',voll('nachname'),'Bitte Nachnamen eintragen'),
+        need('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(D.email.trim()),'Bitte eine gültige E-Mail-Adresse eintragen'), need('telefon',tel(D.telefon.trim()),'Bitte eine gültige Telefonnummer eintragen')]},
+    {t:'Wo wohnt ihr?', s:20, html:() => inp('strasse','Straße und Hausnummer','autocomplete="street-address" maxlength="100"')+`<div class="gp">${inp('plz','PLZ','inputmode="numeric" autocomplete="postal-code" maxlength="5"')}${inp('ort','Ort','autocomplete="address-level2" maxlength="60"')}</div>`,
+      ok:() => [need('strasse',voll('strasse'),'Bitte Straße und Hausnummer eintragen'), need('plz',/^\d{5}$/.test(D.plz.trim()),'5 Ziffern'), need('ort',voll('ort'),'Bitte Ort eintragen')]},
+    {t:'Wen rufen wir an, wenn du nicht erreichbar bist?', s:20, skip:true, html:() => inp('eltern2_name','Name','autocomplete="off" maxlength="80" placeholder="z. B. zweites Elternteil"',1)+inp('eltern2_telefon','Handynummer','type="tel" autocomplete="off" maxlength="30"',1),
+      ok:() => [need('eltern2_telefon', voll('eltern2_name') ? tel(D.eltern2_telefon.trim()) : !voll('eltern2_telefon')||tel(D.eltern2_telefon.trim()), 'Bitte eine gültige Telefonnummer eintragen'), need('eltern2_name', voll('eltern2_name')||!voll('eltern2_telefon'), 'Bitte auch den Namen eintragen')]},
+    {t:'Wer trainiert bei uns?', s:25*D.kinder.length, html:() => D.kinder.map((k,i) => `<div class="kid"><div class="sh"><h3>${i+1}. Kind</h3>${D.kinder.length>1?`<button type="button" class="link" data-del="${i}">Entfernen</button>`:''}</div>
+        <div class="g2">${inp(`kinder.${i}.vorname`,'Vorname','autocomplete="off" maxlength="60"')}${inp(`kinder.${i}.nachname`,'Nachname','autocomplete="off" maxlength="60"')}</div>
+        ${inp(`kinder.${i}.geburtsdatum`,'Geburtsdatum',`type="date" min="2000-01-01" max="${heute()}"`)}</div>`).join('') + (D.kinder.length<MAX_KIDS?'<button type="button" class="add" id="addKid">+ Weiteres Kind</button>':''),
+      ok:() => D.kinder.flatMap((k,i) => [need(`kinder.${i}.vorname`,!!k.vorname.trim(),'Bitte Vornamen eintragen'), need(`kinder.${i}.nachname`,!!k.nachname.trim(),'Bitte Nachnamen eintragen'),
+        need(`kinder.${i}.geburtsdatum`,k.geburtsdatum>='2000-01-01' && k.geburtsdatum<heute(),'Bitte das Geburtsdatum des Kindes eintragen')])},
+    ...D.kinder.flatMap((k,i) => [
+      {t:`Wie trainiert ${kn(i)}?`, s:30, skip:true, html:() => chips(`kinder.${i}.trainings`,'Aktuelles Training',TRAININGS,1)
+          + `<fieldset><legend>Wann passt es euch am besten? <small>(freiwillig)</small></legend>${ZEITEN.map(([a,tag,st]) => `<div class="day"><b>${tag}</b><div class="chips">${st.map(u => { const x = a+' '+u+' Uhr'; return `<label><input type="checkbox" data-m="kinder.${i}.wunschzeiten" value="${x}" aria-label="${tag} ${u} Uhr" ${k.wunschzeiten.includes(x)?'checked':''}><span>${u} Uhr</span></label>`; }).join('')}</div></div>`).join('')}<p class="note">Das hilft uns bei der Planung und ist noch keine Buchung.</p></fieldset>`},
+      {t:`Hat ${kn(i)} noch eine Karte?`, s:20, skip:true, html:() => `<p class="note">Dann übertragen wir das Guthaben in die App. Ihr habt keine Karte? Einfach weiter.</p><fieldset><legend>Welche Karte?</legend><div class="chips">${KARTEN.map(a => `<label><input type="checkbox" data-card="${i}" value="${a}" ${k.karten.some(c=>c.art===a)?'checked':''}><span>${a}</span></label>`).join('')}</div></fieldset>
+          ${k.karten.map((c,j) => `<div class="card"><b>${h(c.art)}</b><div class="g2 keep"><label class="f"><span>Größe</span><select data-p="kinder.${i}.karten.${j}.groesse" id="${fid(`kinder.${i}.karten.${j}.groesse`)}"><option value="">Weiß nicht</option>${GROESSEN.map(g=>`<option ${c.groesse===g?'selected':''}>${g}</option>`).join('')}</select></label>
+            ${inp(`kinder.${i}.karten.${j}.rest`,'Noch frei','inputmode="numeric" maxlength="2" placeholder="Anzahl"')}</div></div>`).join('')}`,
+        ok:() => k.karten.map((c,j) => { const r = c.rest.trim(); return need(`kinder.${i}.karten.${j}.rest`, !r || /^\d{1,2}$/.test(r) && +r<=(parseInt(c.groesse)||50), c.groesse?'Höchstens '+parseInt(c.groesse):'Bitte eine Zahl bis 50'); })},
+      {t:`${kn(i)} auf dem Platz`, s:35, skip:true, html:() => chips(`kinder.${i}.position`,'Position',POSITION,1)+chips(`kinder.${i}.fuss`,'Starker Fuß',FUSS)
+          +inp(`kinder.${i}.verein`,'Verein und Mannschaft','autocomplete="off" maxlength="80" placeholder="z. B. TSV Muster, D-Jugend"',1)+inp(`kinder.${i}.ziel`,'Was möchte dein Kind erreichen?','autocomplete="off" maxlength="200" placeholder="z. B. sicherer am Ball werden"',1)},
+      {t:`Trikot und Heimweg von ${kn(i)}`, s:20, skip:true, html:() => chips(`kinder.${i}.trikot`,'Trikotgröße',TRIKOT)+chips(`kinder.${i}.heimweg`,'Darf dein Kind nach dem Training allein nach Hause?',['Ja','Nein'])
+          +inp(`kinder.${i}.abholer`,'Wer darf dein Kind außer dir abholen?','autocomplete="off" maxlength="160" placeholder="z. B. Oma Helga"',1)}
+    ]),
+    {t:'Was interessiert euch noch?', s:20, skip:true, html:() => chips('interessen','Das klingt spannend',INTERESSE,1)+chips('erfahren','Wie habt ihr von uns erfahren?',ERFAHREN)
+        +`<label class="f"><span>Nachricht an uns <small>(freiwillig)</small></span><textarea id="f_hinweis" data-p="hinweis" maxlength="500">${h(D.hinweis)}</textarea></label><p class="note">Bitte keine Angaben zu Krankheiten oder Allergien. Sag das den Coaches direkt.</p>`},
+    {t:'Stimmt alles?', s:25, last:true, html:() => summe(true) + `<div class="cons">
+        <label class="ck"><input type="checkbox" id="f_datenschutz" data-b="datenschutz" ${D.datenschutz?'checked':''}><span>Ich bin sorgeberechtigt und habe die <a href="https://bph-fussballschule.com/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise</a> gelesen.</span></label>
+        <label class="ck"><input type="checkbox" data-b="whatsapp" ${D.whatsapp?'checked':''}><span>Ihr dürft mir Nachrichten zum Training per WhatsApp schicken, zum Beispiel wenn ein Platz frei wird. Das ist freiwillig und jederzeit widerrufbar.</span></label></div>
+        <div class="hp" aria-hidden="true"><label>Webseite<input data-p="webseite" tabindex="-1" autocomplete="off"></label></div>`,
+      ok:() => [need('datenschutz',D.datenschutz,'Bitte bestätigen, sonst dürfen wir die Daten nicht speichern')]}
+  ];
+}
+/* Übersicht: jede Zeile führt zur passenden Seite zurück */
+function summe(edit){
+  const de = d => d.split('-').reverse().join('.'), z = (a, b, to) => b ? `<li><span>${a}</span><b>${h(b)}</b>${edit?`<button type="button" class="link" data-go="${to}" aria-label="${a} ändern">Ändern</button>`:''}</li>` : '';
+  return `<ul class="sum">${z('Du', D.vorname+' '+D.nachname+', '+D.telefon+', '+D.email, 1)}${z('Adresse', D.strasse+', '+D.plz+' '+D.ort, 2)}${z('Notfall', [D.eltern2_name,D.eltern2_telefon].filter(Boolean).join(', '), 3)}</ul>`
+    + D.kinder.map((k,i) => { const b = 5+i*4; return `<h3 class="kh">${h(k.vorname+' '+k.nachname)}</h3><ul class="sum">${z('Geboren', de(k.geburtsdatum), 4)}${z('Training', k.trainings.join(', '), b)}${z('Zeiten', k.wunschzeiten.join(', '), b)}
+      ${z('Karte', k.karten.map(c=>c.art+(c.groesse?' '+c.groesse:'')+(c.rest?', noch '+c.rest+' frei':'')).join(' · '), b+1)}${z('Fußball', [k.position.join(', '), k.fuss&&'Fuß: '+k.fuss.toLowerCase(), k.verein, k.ziel].filter(Boolean).join(' · '), b+2)}
+      ${z('Trikot', k.trikot, b+3)}${z('Heimweg', [k.heimweg==='Ja'?'darf allein gehen':k.heimweg==='Nein'?'wird abgeholt':'', k.abholer&&'Abholung auch: '+k.abholer].filter(Boolean).join(' · '), b+3)}</ul>`; }).join('')
+    + (D.interessen.length||D.erfahren||D.hinweis ? `<h3 class="kh">Sonstiges</h3><ul class="sum">${z('Interesse', D.interessen.join(', '), 5+D.kinder.length*4)}${z('Gefunden', D.erfahren, 5+D.kinder.length*4)}${z('Nachricht', D.hinweis, 5+D.kinder.length*4)}</ul>` : '');
+}
+
+/* ---- Anzeige ---- */
+const min = s => Math.max(1, Math.round(s/60)), minT = n => n+' Minute'+(n===1?'':'n');
+function zeige(fokus){
+  const P = seiten(); pos = Math.min(pos, P.length); merke();
+  $('pre').hidden = LIVE; $('top').hidden = pos===0;
+  if(pos===0){
+    $('view').innerHTML = `<h1>Deine Daten für die neue App</h1><p class="lead">Bald buchst du Trainings direkt am Handy. Damit wir deinen Zugang einrichten können, brauchen wir einmal eure Daten.</p>
+      <div class="time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Dauert etwa ${minT(min(P.reduce((a,p)=>a+p.s,0)))}</b><span>Bei mehreren Kindern etwas länger</span></div></div>
+      <p class="lead">Leg am besten die Trainingskarte deines Kindes bereit. Was freiwillig ist, kannst du überspringen.</p><button type="button" class="go" id="start">Los geht’s</button>`;
+  } else {
+    const p = P[pos-1], rest = P.slice(pos-1).reduce((a,x)=>a+x.s,0), pr = Math.round((pos-1)/P.length*100);
+    $('stepNo').textContent = `Schritt ${pos} von ${P.length}`; $('rest').textContent = rest<45 ? 'Gleich geschafft' : 'Noch etwa '+minT(min(rest));
+    $('bar').style.width = Math.max(4,pr)+'%'; $('barBox').setAttribute('aria-valuenow', pr);
+    $('view').innerHTML = `<form id="form" novalidate><h1 class="st" id="title" tabindex="-1">${h(p.t)}</h1><div>${p.html()}</div><div id="msg" class="box bad" role="alert" hidden></div>
+      <div class="nav"><button type="button" id="back">Zurück</button><button class="go" id="go">${p.last?'Daten absenden':zurueck?'Zur Übersicht':'Weiter'}</button></div></form>`;
+  }
+  if(fokus){ scrollTo(0,0); const t = $('title'); if(t) t.focus({preventScroll:true}); }
+}
+// n in history.state = wie viele Seiten im Formular davor liegen; so verlässt „Zurück“ nie das Formular
+const tiefe = () => (history.state && history.state.n)||0;
+function gehe(z, ersetze){ pos = z; history[ersetze?'replaceState':'pushState']({pos:z, n:ersetze?tiefe():tiefe()+1}, ''); zeige(true); }
+addEventListener('popstate', e => { if(!$('done') && !busy){ pos = (e.state && e.state.pos)||0; zurueck = false; zeige(true); } });
+
+function fehler(p, text){ const el = $(fid(p)); el.setAttribute('aria-invalid','true'); el.setAttribute('aria-describedby', el.id+'_e'); const s = document.createElement('span'); s.className = 'err'; s.id = el.id+'_e'; s.textContent = text; (el.type==='checkbox' ? el.closest('.ck').querySelector('span') : el.parentNode).append(s); return el; }
+function clear(el){ el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); const e = $(el.id+'_e'); if(e) e.remove(); }
+function pruefe(p){ document.querySelectorAll('[aria-invalid]').forEach(clear); const bad = (p.ok ? p.ok() : []).filter(x=>!x.ok).map(x=>fehler(x.p, x.text)); if(bad.length) bad[0].focus(); return !bad.length; }
+
+$('view').addEventListener('input', e => { const el = e.target, d = el.dataset; if(el.id) clear(el);
+  if(d.p) put(d.p, el.value); else if(d.b) put(d.b, el.checked);
+  else if(d.r) put(d.r, el.checked ? el.value : '');
+  else if(d.m){ let a = get(d.m).filter(x=>x!==el.value); if(el.checked){ const solo = ['Noch keins','Noch offen']; a = solo.includes(el.value) ? [] : a.filter(x=>!solo.includes(x)); a.push(el.value); } put(d.m, a);
+    document.querySelectorAll(`[data-m="${d.m}"]`).forEach(c => { c.checked = a.includes(c.value); }); }
+  else if(d.card){ const k = D.kinder[+d.card]; if(el.checked) k.karten.push({art:el.value, groesse:'', rest:''}); else k.karten = k.karten.filter(c=>c.art!==el.value); const val = el.value; zeige(); [...document.querySelectorAll('[data-card]')].find(c=>c.value===val).focus({preventScroll:true}); }
+  merke();
+});
+$('view').addEventListener('click', e => { const b = e.target.closest('button'), el = e.target;
+  // angetippte Einzelauswahl lässt sich wieder abwählen
+  if(el.dataset && el.dataset.r){ if(el.dataset.on==='1' || el.defaultChecked && el.dataset.on===undefined){ el.checked = false; el.dataset.on = '0'; el.defaultChecked = false; put(el.dataset.r,''); merke(); } else { document.getElementsByName(el.name).forEach(x=>{ x.dataset.on = '0'; x.defaultChecked = false; }); el.dataset.on = '1'; } }
+  if(!b) return;
+  if(b.id==='start') return gehe(1);
+  if(b.id==='back') return zurueck ? (zurueck = false, gehe(seiten().length)) : tiefe()>0 ? history.back() : gehe(pos-1, true);
+  if(b.id==='addKid'){ D.kinder.push({...kid(), nachname:D.kinder[0].nachname||D.nachname}); zeige(); $(fid(`kinder.${D.kinder.length-1}.vorname`)).focus(); }
+  if(b.dataset.del!==undefined){ D.kinder.splice(+b.dataset.del,1); zeige(); $('title').focus(); }
+  if(b.dataset.go){ zurueck = true; gehe(+b.dataset.go); }
+});
+$('view').addEventListener('submit', async e => {
+  e.preventDefault(); if(busy) return; const P = seiten(), p = P[pos-1]; if(!pruefe(p)) return;
+  if(pos===1) D.kinder.forEach(k => { if(!k.nachname) k.nachname = D.nachname.trim(); });
+  if(!p.last){ const n = zurueck && !(pos===4 && D.kinder.some(k=>!k.trainings.length && !k.position.length)) ? P.length : pos+1; zurueck = false; return gehe(n); }
+  // Sicherheitshalber alle Pflichtseiten noch einmal prüfen (z. B. nach Neuladen)
+  const falsch = P.findIndex(x => x.ok && x.ok().some(y=>!y.ok)); if(falsch>=0){ gehe(falsch+1); pruefe(P[falsch]); return; }
+  busy = true; $('msg').hidden = true; $('go').disabled = $('back').disabled = true; $('go').textContent = 'Wird gesendet …';
+  try{ await sende(D); fertig(); }
+  catch(err){ $('msg').textContent = TEXT[err.message] || 'Das Absenden hat nicht geklappt. Deine Angaben sind noch da. Bitte prüfe die Internetverbindung und versuche es noch einmal.'; $('msg').hidden = false; $('go').disabled = $('back').disabled = false; $('go').textContent = 'Daten absenden'; }
+  finally{ busy = false; }
+});
+const TEXT = { zu_viele:'Gerade melden sich sehr viele an. Bitte versuche es in einer Stunde noch einmal.', angaben_pruefen:'Bitte prüfe deine Angaben. Etwas davon konnten wir nicht annehmen.' };
+async function sende(p){
+  if(!LIVE){ await new Promise(r=>setTimeout(r,500)); return; }
+  const ab = new AbortController(), t = setTimeout(()=>ab.abort(), 20000);
+  try{
+    const r = await fetch(SUPABASE_URL.replace(/\/(rest\/v1\/?)?$/,'')+'/rest/v1/rpc/melde_an', { method:'POST', signal:ab.signal,
+      headers:{ 'Content-Type':'application/json', apikey:SUPABASE_KEY, ...(SUPABASE_KEY.startsWith('ey') ? {Authorization:'Bearer '+SUPABASE_KEY} : {}) }, body:JSON.stringify({p}) });
+    const a = await r.json().catch(()=>null);
+    if(!r.ok || a !== 'gespeichert') throw new Error((a && a.message) || 'http_'+r.status);   // Bestätigung nur, wenn die Datenbank sie gibt
+  } finally { clearTimeout(t); }
+}
+function fertig(){
+  $('stepNo').textContent = 'Fertig'; $('rest').textContent = ''; $('bar').style.width = '100%'; $('barBox').setAttribute('aria-valuenow', 100);
+  $('view').innerHTML = `<div id="done" class="done" tabindex="-1"><div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+    <h1>${LIVE?'Hat geklappt!':'So sieht die Bestätigung aus'}</h1><p class="lead">Danke, ${h(D.vorname.trim())}! Deine Daten sind bei uns angekommen. Dein Zugang zur neuen App ist bald da. Wir schicken ihn an ${h(D.email.trim())}.</p>
+    <details><summary>Deine Angaben ansehen</summary>${summe(false)}</details>
+    <p class="note">Etwas falsch eingetragen? Schreib uns an <a href="mailto:info@bph-fussballschule.com">info@bph-fussballschule.com</a>.</p></div>`;
+  try { sessionStorage.removeItem(STORE); } catch(e){}
+  D = leer(); scrollTo(0,0); $('done').focus({preventScroll:true});
+}
+history.replaceState({pos, n:tiefe()}, ''); zeige();
+</script>
+</body>
+</html>
